@@ -54,6 +54,9 @@ public class ConsolidationEngine {
     Properties properties =
         KafkaConfig.consumerProperties(config.bootstrapServers(), config.groupId());
     properties.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, config.offsetReset());
+    // No saved positions: every partition this engine receives is re-read from REBUILD_WINDOW ago
+    // (see PartitionTracker), so a saved position would never be used.
+    properties.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
     this.consumer = new KafkaConsumer<>(properties);
   }
 
