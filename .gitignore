@@ -39,3 +39,6 @@ replay_pid*
 
 # Vibe wise
 .vibe-wise/
+
+# Eclipse/VS Code Java tooling
+.factorypath
